@@ -1,0 +1,87 @@
+POPRAWKA ADW-OSTATECZNY — INSTRUKCJA PODMIANY
+
+W repozytorium ikony są w katalogu głównym:
+  icon-192.png
+  icon-512.png
+Obecny manifest i Service Worker szukają ich w ./icons/, co jest błędną ścieżką.
+
+KROK 1 — podmień dwa pliki
+Wgraj z ZIP-a do głównego katalogu repozytorium (obok index.html):
+  manifest.json
+  service-worker.js
+Zastąp nimi istniejące pliki.
+
+KROK 2 — popraw dwie ścieżki w index.html
+Znajdź:
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+Zamień na:
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+
+KROK 3 — popraw ceny w trybie zmiany zadania
+Znajdź całą funkcję renderTasks() i zastąp ją:
+
+function renderTasks(){
+  let list=$("taskList");
+  list.innerHTML="";
+  tasks.forEach((t,i)=>{
+    let div=document.createElement("div");
+    div.className="task"+(state.used.includes(i)?" used":"");
+    let taskPrice = replacing ? 35 : cost(i);
+    let b=document.createElement("button");
+    b.className="btn outline";
+    b.textContent=state.used.includes(i)?"Wykorzystane":`Wybierz · ${taskPrice} pkt`;
+    b.disabled=state.used.includes(i)||state.points<taskPrice;
+    b.onclick=()=>assign(i,replacing,false);
+    let info=document.createElement("div");
+    info.className="taskname";
+    info.innerHTML=`<span class="tag">${t[0]}</span><br>${t[1]}`;
+    let price=document.createElement("span");
+    price.className="price";
+    price.textContent=state.used.includes(i)?"✓ wykorzystane":taskPrice+" pkt";
+    div.append(info,b);
+    list.append(div);
+  });
+}
+
+Następnie znajdź obsługę randomBtn (zaczyna się od $("randomBtn").onclick=...)
+i zastąp całą tę jedną instrukcję poniższym kodem:
+
+$("randomBtn").onclick=()=>{
+  let available=tasks.map((_,i)=>i).filter(i=>!state.used.includes(i));
+  if(!available.length){
+    alert("Wykorzystałeś już wszystkie zadania!");
+    return;
+  }
+  let chosen=available[Math.floor(Math.random()*available.length)];
+  assign(chosen,replacing,!replacing);
+};
+
+Efekt:
+- normalne losowanie = 0 pkt;
+- wybór konkretnego zadania przed losowaniem = jego standardowa cena 20–30 pkt;
+- po darmowym losowaniu, przy zmianie zadania wszystkie dostępne zadania kosztują 35 pkt;
+- losowanie zamienne również kosztuje 35 pkt.
+
+KROK 4 — przycisk „Rozpocznij dzień”
+Na samym końcu skryptu znajdź:
+  renderStats();renderCalendar();day=today();renderCalendar();refreshDay();
+
+Zamień na:
+  renderStats();
+  day=today();
+  renderCalendar();
+  ["reviewPanel","choosePanel","loadingPanel","assignedPanel","donePanel"].forEach(x=>$(x).classList.add("hidden"));
+
+Dzięki temu po otwarciu strony widoczny będzie ekran kalendarza, a podsumowanie/wybór zadania pojawi się po kliknięciu „Rozpocznij dzień”.
+Kliknięcie numeru dnia w kalendarzu nadal otworzy wybrany dzień.
+
+KROK 5 — publikacja i odświeżenie
+Zapisz zmiany w GitHubie. GitHub Pages opublikuje je automatycznie.
+Potem otwórz stronę w Chrome i odśwież ją. Jeśli nadal będzie stara wersja, zamknij aplikację/kartę i wyczyść dane witryny dla tej strony, a następnie otwórz ją ponownie.
+
+WAŻNE: nie przenoś ikon. Oba pliki PNG muszą pozostać w katalogu głównym repozytorium, obok index.html.
+
+Uwaga: istniejąca funkcja assign() już pobiera 35 pkt za standardową zmianę zadania. Powyższa poprawka ujednolica także ceny widoczne na liście oraz koszt losowania zamiennego.
