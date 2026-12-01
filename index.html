@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123c30">
+  <meta name="description" content="Świąteczny kalendarz małych wyzwań rozwijających swobodę społeczną.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <title>Adwentowy Trening</title>
+  <style>
+    :root{--green:#123c30;--green2:#1d5945;--cream:#fff8e9;--paper:#fffdf7;--gold:#e7bd67;--red:#a83b3b;--ink:#20352d;--muted:#758078;--line:#eadfca;--shadow:0 12px 35px #0b241a1c}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 90% 0%,#e9d8ae 0,transparent 28%),linear-gradient(145deg,#f8f0df,#f1ead9);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);min-height:100vh}
+    button{font:inherit;cursor:pointer} .app{max-width:760px;margin:auto;padding:18px 16px 40px}
+    header{background:linear-gradient(135deg,var(--green),#205b43);color:#fff8e9;border-radius:25px;padding:24px 22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    header:after{content:"✦  ✧  ✦";position:absolute;right:18px;top:15px;color:#e7bd67;font-size:23px;letter-spacing:7px;opacity:.8}
+    .eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#e7bd67;font-weight:800}.brand{font-family:Georgia,serif;font-size:clamp(29px,7vw,42px);line-height:1.05;margin:9px 0}.sub{color:#e4ecdf;margin:8px 0 0;font-size:14px;max-width:520px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.stat{background:#fffdf7d9;border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}.stat b{display:block;font-size:23px;color:var(--green)}.stat span{font-size:11px;color:var(--muted)}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:18px;margin:13px 0;box-shadow:0 5px 20px #0b241a0b}.panel h2{font-family:Georgia,serif;color:var(--green);font-size:23px;margin:0 0 8px}.muted{color:var(--muted);font-size:13px;line-height:1.55}.btn{border:0;border-radius:13px;padding:13px 16px;font-weight:750;transition:.15s}.btn:active{transform:scale(.98)}.primary{background:var(--green);color:white}.gold{background:var(--gold);color:#352b16}.outline{background:transparent;border:1px solid var(--line);color:var(--green)}.danger{background:#f8e9e5;color:#8e302b}.btn:disabled{opacity:.42;cursor:not-allowed}.full{width:100%}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}
+    .calendar{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:14px}.day{min-height:55px;border:1px solid var(--line);border-radius:13px;background:#fffaf0;color:var(--green);font-weight:800;position:relative}.day.active{background:var(--green);color:white;border-color:var(--green)}.day.used:after{content:"✓";position:absolute;right:5px;top:1px;color:#27804f;font-size:13px}.day:disabled{opacity:.4}
+    .task-list{display:grid;gap:8px;max-height:430px;overflow:auto;padding-right:3px}.task{border:1px solid var(--line);border-radius:13px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;background:#fffaf1}.task.used{opacity:.52;background:#f0eee7}.task.used .taskname{text-decoration:line-through}.taskname{font-size:13px;font-weight:650;line-height:1.4;flex:1}.price{font-size:11px;color:#87682c;white-space:nowrap}.tag{display:inline-block;font-size:10px;border-radius:99px;background:#e8f0e7;color:#285b40;padding:3px 7px;margin-bottom:4px}
+    .hidden{display:none!important}.loading{display:flex;align-items:center;justify-content:center;gap:13px;min-height:150px;flex-direction:column;color:var(--green);font-weight:700}.spinner{width:42px;height:42px;border:4px solid #e8dfcb;border-top-color:var(--green2);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+    .assigned{border:2px solid #b8d5b9;background:#f1f8ed;border-radius:17px;padding:16px}.check{font-size:24px;color:#27804f}.question{font-weight:750;margin:15px 0 8px}.choices{display:grid;gap:8px}.choice{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf1;text-align:left;color:var(--ink)}.choice.selected{border:2px solid var(--green);background:#edf5eb}.summary{background:#f4efe2;border-left:4px solid var(--gold);padding:12px;border-radius:8px;font-size:13px;line-height:1.55}.roast{background:#fff0e8;border-left:4px solid var(--red);padding:12px;border-radius:8px;font-size:13px;line-height:1.5}.footer{text-align:center;color:#8b9189;font-size:11px;padding:16px}
+    @media(min-width:600px){.app{padding-top:28px}.calendar{grid-template-columns:repeat(7,1fr)}}
+  </style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="eyebrow">2–27 grudnia · małe kroki, prawdziwa swoboda</div>
+  <div class="brand">Adwentowy Trening <span style="color:#e7bd67">✦</span></div>
+  <p class="sub">26 dni spokojnego ćwiczenia rozmów, inicjatywy i pewności siebie. Bez presji i bez udawania kogoś innego.</p>
+</header>
+<div class="stats">
+  <div class="stat"><b id="points">105</b><span>twoje punkty</span></div>
+  <div class="stat"><b id="done">0/26</b><span>wyzwania zaliczone</span></div>
+  <div class="stat"><b id="remaining">70</b><span>dostępne zadania</span></div>
+</div>
+
+<section class="panel" id="startPanel">
+  <h2 id="dateTitle">Twój kalendarz</h2>
+  <p class="muted" id="dateHint">Wybierz dzień kalendarza lub rozpocznij dzisiejszy etap.</p>
+  <button class="btn primary full" id="startBtn">Rozpocznij dzień</button>
+  <div class="calendar" id="calendar"></div>
+</section>
+
+<section class="panel hidden" id="reviewPanel">
+  <h2>Chwila podsumowania</h2>
+  <p class="muted" id="reviewTask"></p>
+  <div id="reviewSteps">
+    <div class="question">1. Czy wczorajsze wyzwanie się udało?</div>
+    <div class="choices" id="successChoices">
+      <button class="choice" data-value="yes">Tak, udało się</button>
+      <button class="choice" data-value="no">Nie tym razem</button>
+      <button class="choice" data-value="partial">Częściowo / spróbowałem</button>
+    </div>
+    <div class="question hidden" id="feelingQuestion">2. Jak się po tym czułem?</div>
+    <div class="choices hidden" id="feelingChoices">
+      <button class="choice" data-value="good">Dobrze / swobodnie</button>
+      <button class="choice" data-value="nervous">Trochę stresująco, ale dałem radę</button>
+      <button class="choice" data-value="neutral">Neutralnie</button>
+      <button class="choice" data-value="proud">Jestem z siebie zadowolony</button>
+      <button class="choice" data-value="disappointed">Trochę rozczarowująco</button>
+    </div>
+    <div class="hidden" id="reviewSummary">
+      <div class="question">3. Po co było to wyzwanie?</div>
+      <div class="summary" id="summaryText"></div>
+      <div class="roast hidden" id="roastText"></div>
+      <button class="btn primary full" id="finishReview" style="margin-top:13px">Przejdź do zadania na dziś</button>
+    </div>
+  </div>
+</section>
+
+<section class="panel hidden" id="choosePanel">
+  <h2>Wybierz zadanie na dziś</h2>
+  <p class="muted">Możesz wybrać konkretne zadanie za 20–30 pkt albo wylosować jedno bezpłatnie. Każde zadanie wykorzystuje się tylko raz.</p>
+  <div class="row" style="margin:12px 0">
+    <button class="btn gold" id="randomBtn">🎲 Przydziel losowe · 0 pkt</button>
+  </div>
+  <div class="task-list" id="taskList"></div>
+</section>
+
+<section class="panel hidden" id="loadingPanel">
+  <div class="loading"><div class="spinner"></div><div>Przygotowujemy Twoje wyzwanie…</div><span class="muted">Chwila cierpliwości, świąteczna magia pracuje.</span></div>
+</section>
+
+<section class="panel hidden" id="assignedPanel">
+  <h2>Wyzwanie przydzielone!</h2>
+  <div class="assigned">
+    <div class="check">✓</div>
+    <div class="tag" id="assignedCategory"></div>
+    <h3 id="assignedTitle" style="margin:4px 0 8px;color:#174a36"></h3>
+    <p id="assignedDescription" style="font-size:14px;line-height:1.55;margin:0"></p>
+  </div>
+  <p class="muted" style="margin-top:12px">Po wykonaniu wróć jutro i oceń, jak Ci poszło. Za wykonanie lub częściową próbę otrzymasz 5 punktów.</p>
+  <button class="btn outline full" id="replaceBtn" style="margin-top:8px">Zmień zadanie · 35 pkt</button>
+</section>
+
+<section class="panel hidden" id="donePanel">
+  <h2>Dzień już rozpoczęty ✨</h2>
+  <p class="muted">Twoje dzisiejsze wyzwanie jest już przydzielone. Nie trzeba robić nic więcej w aplikacji — skup się na spokojnej próbie w prawdziwym życiu.</p>
+  <div class="assigned"><div class="check">✓</div><h3 id="doneTitle"></h3><p id="doneDesc"></p></div>
+  <button class="btn outline full" id="doneReplace" style="margin-top:10px">Zmień zadanie · 35 pkt</button>
+</section>
+
+<section class="panel hidden" id="infoPanel">
+  <h2>Mała zasada tego kalendarza</h2>
+  <p class="muted">Nie chodzi o zdobywanie czyjejś sympatii za wszelką cenę. Ćwiczysz życzliwość, inicjatywę i rozmowę — a druga osoba zawsze ma prawo nie mieć czasu lub ochoty na kontakt. To nie jest ocena Twojej wartości.</p>
+</section>
+<div class="footer">Zrobione małymi krokami. Bez presji. 🎄</div>
+</div>
+<script>
+const tasks = [
+["Uśmiech i życzliwość","Podczas naturalnych okazji uśmiechnij się i przywitaj z trzema osobami, np. w szkole lub sklepie.","Ćwiczysz otwartą, przyjazną mowę ciała. Mały gest może ułatwić rozpoczęcie kontaktu. Nie oczekujesz konkretnej reakcji."],
+["Kontakt wzrokowy","W trakcie dwóch krótkich rozmów utrzymaj naturalny kontakt wzrokowy przez chwilę, zamiast cały czas patrzeć w telefon.","Chodzi o obecność i uważność, nie wpatrywanie się. Kontakt wzrokowy może pokazywać zainteresowanie rozmową. Naturalność jest ważniejsza niż perfekcja."],
+["Jedno pytanie więcej","Zadaj komuś jedno dodatkowe pytanie związane z tym, o czym właśnie rozmawiacie.","Rozmowa rozwija się dzięki ciekawości. Pytanie pokazuje, że słuchasz. Nie musi być błyskotliwe — wystarczy, że będzie szczere."],
+["Krótka rozmowa w sklepie","Przy naturalnej okazji zamień z obsługą dwa zdania więcej niż samo „poproszę” i „dziękuję”.","Ćwiczysz krótkie, codzienne interakcje. Takie rozmowy pomagają oswoić inicjowanie kontaktu. Nie musisz zatrzymywać nikogo na siłę."],
+["Przywitaj się pierwszy","Pierwszy powiedz „cześć” jednej osobie, którą znasz z widzenia lub szkoły.","Inicjatywa często zaczyna się od prostego przywitania. Nie musisz od razu prowadzić długiej rozmowy. Ważne, że sam wykonujesz pierwszy mały krok."],
+["Dopytaj o szczegół","W rozmowie z kolegą lub koleżanką dopytaj o jeden szczegół, który naprawdę Cię zainteresował.","Dopytywanie pokazuje uważne słuchanie. Pomaga też uniknąć rozmowy złożonej z samych krótkich odpowiedzi. Wybieraj temat, który autentycznie Cię ciekawi."],
+["Powiedz coś miłego","Powiedz komuś szczery, neutralny komplement, np. o pomyśle, pracy lub wyborze, bez komentowania ciała.","Ćwiczysz wyrażanie pozytywnych obserwacji. Szczery komplement może poprawić atmosferę. Najlepiej, gdy jest konkretny i niewymuszony."],
+["Telefon w kieszeni","Podczas jednej rozmowy odłóż telefon i skup się w pełni na rozmówcy.","Uwaga jest ważnym sygnałem szacunku. Dzięki temu łatwiej zauważysz, co mówi druga osoba. To prosty nawyk, który poprawia jakość kontaktu."],
+["Zacznij od kontekstu","Rozpocznij krótką rozmowę od sytuacji, w której oboje jesteście, np. lekcji, pogody lub kolejki.","Nie potrzebujesz wymyślnego tekstu na start. Wspólny kontekst daje naturalny temat. Celem jest przećwiczenie pierwszego zdania."],
+["Przedstaw się","Jeśli pojawi się naturalna okazja, przedstaw się osobie, z którą dotąd rozmawiałeś tylko przelotnie.","Przedstawienie się pomaga przejść od anonimowego kontaktu do znajomości. Nie trzeba dopisywać do tego żadnych oczekiwań. Wystarczy zwykła, uprzejma wymiana zdań."],
+["Ćwiczenie SMS-a","Napisz w notatkach przykładową, krótką wiadomość do osoby, która Ci się podoba — bez obowiązku wysyłania jej.","Ćwiczysz formułowanie naturalnej wiadomości. Najlepszy początek jest prosty i odnosi się do wspólnego tematu. Nie chodzi o idealny tekst ani wywieranie presji."],
+["Opowiedz krótką historię","W rozmowie opowiedz krótką, zabawną lub ciekawą rzecz, która przydarzyła Ci się ostatnio.","Relacja to nie tylko zadawanie pytań. Dzielenie się drobnymi historiami pozwala drugiej osobie lepiej Cię poznać. Nie musisz być duszą towarzystwa."],
+["Wyraź własne zdanie","W rozmowie spokojnie powiedz, co sam sądzisz na jakiś neutralny temat.","Ćwiczysz pokazywanie własnej perspektywy. Nie trzeba zgadzać się ze wszystkimi, żeby być lubianym. Ważne jest wyrażanie opinii z szacunkiem."],
+["Zapytaj o polecenie","Zapytaj kogoś o polecenie filmu, serialu, gry, książki lub miejsca na spacer.","Prośba o polecenie jest naturalnym początkiem rozmowy. Daje drugiej osobie przestrzeń do opowiedzenia o zainteresowaniach. Możesz potem wrócić do tematu."],
+["Rozmowa bez pośpiechu","Przez co najmniej minutę rozmawiaj z kimś, nie próbując na siłę kończyć każdej pauzy.","Ćwiczysz komfort w zwyczajnej rozmowie. Krótkie przerwy nie oznaczają, że coś poszło źle. Nie musisz stale dostarczać nowych tematów."],
+["Zauważ wspólny temat","Znajdź jedną wspólną rzecz z osobą, z którą rozmawiasz, i chwilę o niej porozmawiaj.","Wspólne zainteresowania ułatwiają budowanie kontaktu. Nie muszą być wielkie ani wyjątkowe. Czasem wystarczy muzyka, szkoła czy podróże."],
+["Poproś o drobną informację","W odpowiedniej sytuacji zapytaj kogoś o prostą informację, np. salę, godzinę lub drogę.","To bezpieczny sposób ćwiczenia inicjowania kontaktu. Uczysz się, że możesz zwrócić się do ludzi bez przygotowanego scenariusza. Pamiętaj o zwykłym podziękowaniu."],
+["Włącz się do rozmowy","Jeśli rozmawia grupa, którą znasz, dodaj jeden komentarz lub pytanie związane z tematem.","Ćwiczysz dołączanie do grupowej rozmowy. Nie musisz przejmować całej uwagi. Jedna sensowna wypowiedź jest wystarczającym krokiem."],
+["Zapamiętaj imię","Jeśli poznasz kogoś nowego, postaraj się zapamiętać jego imię i użyć go raz w rozmowie.","Imię pomaga budować bardziej osobisty kontakt. Używaj go naturalnie, bez przesady. Jeśli zapomnisz, możesz po prostu ponownie zapytać."],
+["Powiedz „nie wiem”","Jeśli czegoś nie wiesz w rozmowie, przyznaj to spokojnie zamiast udawać, że jest inaczej.","Autentyczność buduje zaufanie. Nie musisz znać odpowiedzi na każdy temat. Szczerość często daje rozmowie więcej luzu."],
+["Zaproponuj temat","Sam zaproponuj temat rozmowy osobie, którą znasz, np. plany na weekend lub ostatnio oglądany film.","Inicjowanie tematu pomaga przełamać czekanie, aż ktoś inny zacznie. Ćwiczysz dzielenie się pomysłami. Druga osoba może podjąć temat albo nie — obie reakcje są normalne."],
+["Zadaj pytanie otwarte","Zamiast pytania, na które wystarczy „tak” lub „nie”, zadaj jedno pytanie zaczynające się np. od „jak” albo „co”.","Pytania otwarte dają więcej miejsca na odpowiedź. Ułatwiają poznanie czyjegoś punktu widzenia. Pamiętaj, by słuchać odpowiedzi, a nie od razu układać kolejne pytanie."],
+["Ćwiczenie rozmowy na głos","Przez dwie minuty przećwicz na głos przedstawienie się i rozpoczęcie luźnej rozmowy.","Próba w bezpiecznych warunkach pomaga uporządkować myśli. Nie chodzi o wyuczenie skryptu. Celem jest oswojenie własnego głosu i pierwszych zdań."],
+["Wyślij neutralną wiadomość","Napisz do znajomej osoby krótką, naturalną wiadomość z pytaniem o wspólny temat — tylko jeśli naprawdę masz ochotę i jest ku temu kontekst.","Ćwiczysz inicjowanie kontaktu poza rozmową twarzą w twarz. Wiadomość nie musi być efektowna. Daj drugiej osobie przestrzeń na odpowiedź w jej tempie."],
+["Zaproponuj małą wspólną rzecz","Jeśli rozmowa z kimś dobrze się układa, zaproponuj prostą rzecz przy okazji, np. wspólne przejście kawałka drogi po szkole.","Ćwiczysz wyrażanie inicjatywy bez wielkiej deklaracji. Propozycja powinna być swobodna i łatwa do odrzucenia. Szanuj odpowiedź i nie naciskaj."],
+["Powiedz coś o swoich zainteresowaniach","Opowiedz komuś przez chwilę o czymś, co naprawdę lubisz, np. podróżach, lotnictwie lub swoim hobby.","Pokazywanie własnych zainteresowań pomaga budować autentyczną znajomość. Nie musisz ukrywać tego, co Cię cieszy. Zwróć też uwagę, czy rozmówca chce dopytać."],
+["Zauważ dobrą cechę","Powiedz komuś, że doceniasz konkretną cechę jego zachowania, np. pomocność, poczucie humoru lub cierpliwość.","Docenianie charakteru jest bardziej znaczące niż przypadkowe pochlebstwa. Ćwiczysz zauważanie dobrych rzeczy u innych. Mów to tylko wtedy, gdy naprawdę tak uważasz."],
+["Nie uciekaj od ciszy","W jednej rozmowie pozwól na krótką ciszę, zamiast nerwowo sprawdzać telefon lub mówić cokolwiek.","Cisza jest normalną częścią rozmowy. Nie każdą sekundę trzeba wypełniać słowami. To ćwiczenie pomaga zmniejszyć presję bycia stale interesującym."],
+["Zrób pierwszy krok do znajomości","Zagadaj do osoby z klasy lub otoczenia, z którą zwykle tylko się mijasz, i zadaj jedno proste pytanie.","Znajomości często zaczynają się od drobnych kontaktów. Nie musisz od razu zostać czyimś bliskim znajomym. Daj relacji czas na naturalny rozwój."],
+["Powiedz „dziękuję” konkretnie","Podziękuj komuś i dodaj jedno zdanie, za co konkretnie doceniasz jego pomoc lub zachowanie.","Konkretne podziękowanie pokazuje, że zauważasz wysiłek drugiej osoby. Wzmacnia dobre relacje. Nie wymaga długiej przemowy."],
+["Zadaj pytanie o pasję","Zapytaj kogoś, co najbardziej lubi robić po szkole lub w wolnym czasie.","Pasje są dobrym tematem do poznawania ludzi. Pytanie pokazuje ciekawość drugiej osoby. Jeśli temat nie chwyci, spokojnie zmień go na inny."],
+["Ćwicz krótką odmowę","W bezpiecznej, drobnej sytuacji wyraź uprzejmie, że coś Ci nie pasuje lub wolisz inaczej.","Umiejętności społeczne obejmują też stawianie granic. Można odmówić życzliwie i jasno. Nie musisz zgadzać się na wszystko, by być w porządku."],
+["Powiedz „miło było pogadać”","Na koniec rozmowy z kimś, z kim dobrze Ci się rozmawiało, powiedz naturalnie, że miło było porozmawiać.","Ćwiczysz jasne i pozytywne kończenie kontaktu. To sygnał docenienia rozmowy, a nie zobowiązanie. Proste zdanie w zupełności wystarczy."],
+["Wróć do wcześniejszego tematu","Nawiąż do czegoś, o czym ktoś opowiadał wcześniej, np. zapytaj, jak poszła sprawa, o której wspominał.","Pamiętanie wcześniejszych rozmów pokazuje zainteresowanie. Pomaga budować ciągłość znajomości. Pytaj z życzliwością, bez wypytywania o prywatne sprawy."],
+["Zrób mały komplement w grupie","W grupowej rozmowie doceń czyjś pomysł lub wkład, jeśli naprawdę Ci się spodobał.","Ćwiczysz zabieranie głosu i okazywanie uznania. Konkretna pochwała buduje dobrą atmosferę. Nie musisz zdobywać uwagi całej grupy."],
+["Zainicjuj rozmowę z dziewczyną bez celu romantycznego","Przy naturalnej okazji porozmawiaj chwilę z koleżanką lub znajomą o neutralnym temacie, bez zakładania, że musi z tego coś wyniknąć.","Kontakt z dziewczynami nie musi od razu oznaczać podrywu. Zwykła rozmowa pomaga widzieć drugą osobę jako człowieka, a nie test. Ćwiczysz swobodę i wzajemny szacunek."],
+["Przećwicz wiadomość z zaproszeniem","W notatkach napisz krótką, uprzejmą propozycję wspólnego wyjścia, zostawiając drugiej osobie pełną swobodę odmowy.","Ćwiczysz jasne komunikowanie intencji. Dobra propozycja jest konkretna, ale bez presji. Nie musisz jej wysyłać — na razie wystarczy praktyka."],
+["Rozmowa o muzyce","Zapytaj kogoś, czego ostatnio słucha, i podziel się jednym własnym odkryciem muzycznym.","Muzyka jest lekkim tematem, który często otwiera kolejne wątki. Wymiana gustów nie wymaga zgody. Możesz poznać coś nowego."],
+["Rozmowa o planach","Zapytaj znajomą osobę o jedną rzecz, na którą czeka w najbliższym czasie.","Pytanie o plany pozwala poznać czyjeś zainteresowania i emocje. Daje przestrzeń do pozytywnej rozmowy. Nie wypytuj, jeśli ktoś odpowiada zdawkowo."],
+["Przywitaj się z trzema osobami","Dziś pierwszy przywitaj się z trzema osobami, które kojarzysz — wystarczy zwykłe „cześć”.","Powtarzanie małych inicjatyw buduje nawyk. Nie każda osoba musi odpowiedzieć entuzjastycznie. Twoim zadaniem jest uprzejmy gest, nie kontrolowanie reakcji."],
+["Zrób rozmowę o czymś niepraktycznym","Zamiast rozmawiać wyłącznie o szkole lub obowiązkach, porusz lekki temat: film, podróż, jedzenie albo hobby.","Relacje rozwijają się także poza sprawami do załatwienia. Lekki temat pozwala lepiej poznać osobowość. Wybierz coś, co sam lubisz."],
+["Zapytaj o opinię","Poproś kogoś o opinię na temat drobnego wyboru, np. filmu, miejsca lub pomysłu.","Pytanie o opinię pokazuje, że cenisz czyjś punkt widzenia. Może naturalnie rozpocząć wymianę argumentów. Nie pytaj tylko po to, by usłyszeć potwierdzenie własnego zdania."],
+["Zauważ sygnały rozmówcy","Podczas rozmowy zwróć uwagę, czy druga osoba zadaje pytania i rozwija temat; dostosuj długość rozmowy do jej zaangażowania.","Dobra komunikacja jest obustronna. Uczysz się rozpoznawać, kiedy ktoś ma ochotę rozmawiać, a kiedy potrzebuje przestrzeni. To ważniejsze niż perfekcyjny tekst na start."],
+["Opowiedz o małym sukcesie","Podziel się z kimś jedną rzeczą, z której ostatnio jesteś zadowolony.","Dzielenie się sukcesami pomaga budować bliskość i pewność siebie. Nie jest przechwalaniem się, jeśli mówisz naturalnie. Daj też drugiej osobie miejsce na jej historię."],
+["Przećwicz pytanie na pierwszą rozmowę","Wymyśl trzy naturalne pytania, które mógłbyś zadać nowo poznanej osobie, i wybierz najlepsze.","Przygotowanie zmniejsza stres, ale nie powinno zamieniać rozmowy w przesłuchanie. Pytania mają być otwarte i dopasowane do sytuacji. Najważniejsza pozostaje spontaniczna reakcja."],
+["Zagadaj bez telefonu jako podpórki","W jednej naturalnej okazji nie sięgaj po telefon, by uniknąć krótkiej rozmowy — zamiast tego przywitaj się lub zadaj pytanie.","Czasem telefon staje się wygodną zasłoną. Ćwiczysz pozostanie w sytuacji społecznej przez chwilę. Nie musisz wymuszać rozmowy, jeśli druga osoba nie jest zainteresowana."],
+["Wyraź zainteresowanie czyjąś historią","Gdy ktoś opowiada o czymś ważnym dla siebie, zareaguj pytaniem lub krótkim komentarzem pokazującym, że słuchasz.","Aktywne słuchanie to coś więcej niż czekanie na swoją kolej. Daje drugiej osobie poczucie, że jest słyszana. Nie musisz od razu dawać rad."],
+["Powiedz, co Cię rozbawiło","Podziel się z kimś lekką, zabawną sytuacją lub żartem, który nie jest czyimś kosztem.","Poczucie humoru może rozluźnić atmosferę. Ćwiczysz dzielenie się pozytywną energią bez wyśmiewania innych. Jeśli żart nie zadziała, nic się nie stało."],
+["Zaproponuj kontynuację rozmowy","Jeśli rozmowa naturalnie się urywa, zapytaj, czy możecie wrócić do tematu innym razem.","To sposób na pokazanie, że kontakt był dla Ciebie wartościowy. Propozycja powinna być lekka i bez nacisku. Akceptuj każdą odpowiedź."],
+["Napisz wiadomość z konkretnym kontekstem","Przygotuj krótką wiadomość do osoby, którą znasz: nawiąż do wspólnej lekcji, wydarzenia lub zainteresowania.","Konkretna wiadomość jest bardziej naturalna niż przypadkowe „hej”. Uczysz się rozpoczynać kontakt z sensem. Nie oczekuj natychmiastowej odpowiedzi."],
+["Powiedz coś mimo lekkiego stresu","Wybierz jedną drobną rzecz, którą zwykle przemilczasz z nieśmiałości, i powiedz ją spokojnie w rozmowie.","Odwaga nie oznacza braku stresu. Ćwiczysz działanie mimo niewielkiego napięcia. Zacznij od sytuacji, która jest dla Ciebie bezpieczna."],
+["Poznaj czyjś punkt widzenia","Zapytaj kogoś, dlaczego lubi daną rzecz albo co mu się w niej podoba.","To ćwiczenie pomaga wyjść poza własną perspektywę. Ludzie mogą lubić zupełnie inne rzeczy i to jest ciekawe. Słuchaj bez oceniania."],
+["Utrzymaj rozmowę trzema krokami","W krótkiej rozmowie spróbuj: zadać pytanie, odnieść się do odpowiedzi i dodać coś od siebie.","To prosty rytm rozmowy, który pomaga uniknąć serii pytań. Pokazuje, że rozmowa jest wymianą, a nie wywiadem. Nie musisz robić tego idealnie."],
+["Nawiąż kontakt z kimś z dalszego otoczenia","Zamień kilka zdań z osobą, którą kojarzysz, ale z którą rzadko rozmawiasz.","Rozszerzasz krąg codziennych kontaktów małymi krokami. Nie musisz od razu budować przyjaźni. Wystarczy, że przestaniecie być dla siebie zupełnie anonimowi."],
+["Zadaj pytanie o wspomnienie","Zapytaj kogoś o miłe wspomnienie z ostatniego wyjazdu, weekendu lub wydarzenia.","Wspomnienia często prowadzą do ciekawych opowieści. To przyjemny sposób poznawania drugiej osoby. Jeśli rozmówca nie chce opowiadać, zmień temat."],
+["Zaproponuj wymianę poleceń","Powiedz komuś o filmie, miejscu lub utworze, który polecasz, i zapytaj, czy ma coś dla Ciebie.","Wymiana rekomendacji jest naturalna i obustronna. Pokazujesz własne zainteresowania i dajesz przestrzeń drugiej osobie. Nie ma złych gustów do rozliczania."],
+["Przećwicz spokojne rozpoczęcie rozmowy","Powiedz na głos trzy różne wersje prostego początku rozmowy, które pasują do szkoły lub codziennej sytuacji.","Przygotowanie daje poczucie gotowości. Nie chodzi o wyuczone formułki, tylko o kilka pomysłów, gdy zabraknie Ci słów. W realnej rozmowie dopasuj się do sytuacji."],
+["Zrób krok w stronę nowej znajomości","Jeśli nadarzy się komfortowa okazja, porozmawiaj przez kilka minut z osobą, którą chciałbyś lepiej poznać.","Dłuższa rozmowa pozwala przejść poza pierwsze zdania. Pamiętaj o wzajemności i sygnałach drugiej osoby. Wartością jest próba, nie konkretny rezultat."],
+["Wyraź wdzięczność za rozmowę","Napisz lub powiedz znajomej osobie, że doceniasz ostatnią rozmowę albo jej pomoc.","Okazywanie wdzięczności wzmacnia relacje. Krótkie i konkretne słowa są wystarczające. Nie oczekujesz niczego w zamian."],
+["Zapytaj o coś, co ktoś poleca","Poproś osobę o jedną rekomendację z dziedziny, którą lubi, i dopytaj, dlaczego ją wybrała.","Dajesz rozmówcy szansę opowiedzenia o czymś, co go interesuje. Dopytanie rozwija temat. Możesz odkryć coś nowego dla siebie."],
+["Zainicjuj krótką rozmowę z nową osobą","W bezpiecznej, naturalnej sytuacji zamień kilka zdań z kimś, kogo wcześniej nie znałeś, np. przy wspólnym zadaniu.","To nie ma być zaczepianie przypadkowych osób bez kontekstu. Wspólna sytuacja daje naturalny powód do rozmowy. Ćwiczysz otwartość i szacunek do granic."],
+["Powiedz wprost, że coś Cię interesuje","W rozmowie zadaj pytanie o temat, który naprawdę Cię ciekawi, nawet jeśli wydaje Ci się trochę nietypowy.","Autentyczna ciekawość jest dobrym punktem wyjścia. Nie musisz udawać zainteresowania popularnymi tematami. Pytaj z wyczuciem i słuchaj odpowiedzi."],
+["Podziel się planem na przyszłość","Opowiedz komuś o małym planie lub celu, który chciałbyś zrealizować w najbliższym czasie.","Mówienie o planach pozwala innym lepiej Cię poznać. Może też otworzyć rozmowę o wspólnych zainteresowaniach. Wybierz coś, czym komfortowo Ci się dzielić."],
+["Przyjmij komplement","Jeśli ktoś Cię pochwali, odpowiedz po prostu „dzięki, miło mi”, bez umniejszania sobie.","Przyjmowanie życzliwości też jest umiejętnością. Nie musisz od razu zaprzeczać ani się tłumaczyć. Wystarczy przyjąć miłe słowa."],
+["Zaproponuj prostą aktywność przy okazji","Jeśli jest ku temu naturalna okazja, zapytaj znajomą osobę, czy chce przejść się razem po przerwie lub po lekcjach.","Ćwiczysz zapraszanie bez wielkiej stawki. Propozycja powinna być prosta i bez presji. Jeśli ktoś nie może lub nie chce, przyjmij to spokojnie."],
+["Zrób własne podsumowanie postępów","Zapisz trzy rzeczy, które w grudniu łatwiej przychodziły Ci w kontaktach z ludźmi, i jedną, którą chcesz dalej ćwiczyć.","Rozwój łatwo przeoczyć, jeśli patrzy się tylko na to, co jeszcze trudne. Konkretne przykłady pokazują postęp. Kolejny krok może być mały i realistyczny."],
+["Wybierz rozmowę zamiast domysłów","Jeśli czegoś nie rozumiesz w czyjejś wypowiedzi, dopytaj życzliwie zamiast zakładać, co ta osoba miała na myśli.","Dopytywanie ogranicza nieporozumienia. Pokazuje, że zależy Ci na zrozumieniu. To ważna umiejętność w każdej relacji."],
+["Zrób życzliwy gest bez oczekiwań","Pomóż komuś w drobnej, naturalnej sytuacji albo zaoferuj pomoc, jeśli widzisz, że może się przydać.","Życzliwość buduje dobrą atmosferę. Nie robisz tego po to, by coś dostać w zamian. Pamiętaj, że druga osoba może odmówić pomocy."],
+["Podejmij inicjatywę w rozmowie","Dziś sam rozpocznij jedną rozmowę i postaraj się utrzymać ją przez kilka wymian zdań, jeśli druga osoba też ma ochotę.","Łączysz kilka ćwiczonych umiejętności: start, słuchanie i dzielenie się. Rozmowa ma być obustronna. Sukcesem jest podjęcie inicjatywy z wyczuciem."],
+["Napisz do kogoś, kogo dawno nie widziałeś","Jeśli to naturalne i masz ochotę, wyślij krótką wiadomość do znajomej osoby, z którą dawno nie rozmawiałeś.","Odnawianie kontaktów nie musi być niezręczne. Wystarczy prosty, szczery powód odezwania się. Daj drugiej osobie przestrzeń na odpowiedź."],
+];
+const roasts = [
+"Plan był prosty: jedno zdanie. Wygląda na to, że dziś wygrała strategia „może jutro”. 😉",
+"Rozmowa nie doszła do skutku, ale za to Twoje wewnętrzne narady miały rekordową frekwencję.",
+"Misja „powiedz cześć” odłożona na później. Komisja ds. Wielkich Początków prosi o aktualizację jutro.",
+"Dziś telefon był bardziej rozmowny niż Ty. Spokojnie, jutro można spróbować bez konsultacji z ekranem.",
+"To pytanie miało być krótkie. Chyba utknęło w korku razem z odwagą. Spróbujemy ponownie innym razem.",
+"Zadanie nie uciekło — po prostu dostało dzień wolnego. Ty też możesz zacząć od mniejszego kroku.",
+"Scenariusz rozmowy był gotowy, aktor nie wszedł na scenę. Następnym razem wystarczy jedna kwestia.",
+"Wygląda na to, że dziś wygrał tryb samolotowy w kontaktach społecznych. Jutro spróbujemy przywrócić łączność.",
+"Nie było rozmowy, za to było dużo analizowania rozmowy, która mogłaby się wydarzyć. Klasyka gatunku!",
+"Twoje „cześć” najwyraźniej wzięło urlop. Nie szkodzi — jutro wraca do pracy.",
+"Dziś pytanie pozostało w wersji roboczej. Nawet najlepsze szkice kiedyś trafiają do realizacji.",
+"Nie każda próba kończy się sukcesem. Dziś ćwiczyliśmy… cierpliwość. Nie było tego w planie, ale też się liczy."
+];
+const $=id=>document.getElementById(id);
+const stateKey="adwentowyTreningPWA_v1";
+let state=JSON.parse(localStorage.getItem(stateKey)||"null")||{points:105,used:[],assigned:{},reviews:{},current:null,reviewed:[]};
+let day=2, success=null, feeling=null, pending=null, replacing=false;
+function save(){localStorage.setItem(stateKey,JSON.stringify(state));renderStats();renderCalendar()}
+function today(){let d=new Date();return d.getMonth()===11?Math.min(27,Math.max(2,d.getDate())):2}
+function cost(i){return 20+(i%11)}
+function taskTitle(i){return tasks[i][0]}
+function show(id){["reviewPanel","choosePanel","loadingPanel","assignedPanel","donePanel"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function renderStats(){ $("points").textContent=state.points; $("done").textContent=Object.values(state.reviews).filter(x=>x.success==="yes"||x.success==="partial").length+"/26"; $("remaining").textContent=70-state.used.length}
+function renderCalendar(){let c=$("calendar");c.innerHTML="";for(let d=2;d<=27;d++){let b=document.createElement("button");b.className="day"+(d===day?" active":"")+(state.assigned[d]?" used":"");b.textContent=d;b.disabled=d>today();b.onclick=()=>{day=d;renderCalendar();refreshDay()};c.append(b)}$("dateTitle").textContent=`Dzień ${day} grudnia`; $("dateHint").textContent=state.assigned[day]?"Wyzwanie na ten dzień zostało już przydzielone.":"Wybierz dzień i rozpocznij go, gdy będziesz gotowy."}
+function refreshDay(){["reviewPanel","choosePanel","loadingPanel","assignedPanel","donePanel"].forEach(x=>$(x).classList.add("hidden"));let yesterday=day-1;if(day>2&&state.assigned[yesterday]&&!state.reviews[yesterday]){$("reviewTask").textContent=`Wczoraj: ${tasks[state.assigned[yesterday].id][0]}`;show("reviewPanel");resetReview()}else if(state.assigned[day]){fillAssigned(state.assigned[day]);show("donePanel")}else{replacing=false;$("randomBtn").textContent="🎲 Przydziel losowe · 0 pkt";show("choosePanel");renderTasks()}}
+function resetReview(){success=null;feeling=null;$("successChoices").classList.remove("hidden");$("feelingQuestion").classList.add("hidden");$("feelingChoices").classList.add("hidden");$("reviewSummary").classList.add("hidden");document.querySelectorAll(".choice").forEach(x=>x.classList.remove("selected"))}
+function renderTasks(){let list=$("taskList");list.innerHTML="";tasks.forEach((t,i)=>{let div=document.createElement("div");div.className="task"+(state.used.includes(i)?" used":"");let b=document.createElement("button");b.className="btn outline";b.textContent=state.used.includes(i)?"Wykorzystane":`Wybierz · ${cost(i)} pkt`;b.disabled=state.used.includes(i)||state.points<cost(i);b.onclick=()=>assign(i,replacing,false);let info=document.createElement("div");info.className="taskname";info.innerHTML=`<span class="tag">${t[0]}</span><br>${t[1]}`;let price=document.createElement("span");price.className="price";price.textContent=state.used.includes(i)?"✓ wykorzystane":cost(i)+" pkt";div.append(info,b);list.append(div)})}
+function assign(i,replace,free=false){if(state.used.includes(i))return;let price=replace?35:(free?0:cost(i));if(state.points<price){alert("Masz za mało punktów na tę zmianę.");return}state.points-=price;let old=state.assigned[day];if(old&&!state.used.includes(old.id))state.used.push(old.id);if(!state.used.includes(i))state.used.push(i);state.assigned[day]={id:i};replacing=false;$("randomBtn").textContent="🎲 Przydziel losowe · 0 pkt";save();show("loadingPanel");setTimeout(()=>{fillAssigned(state.assigned[day]);show("assignedPanel")},1700)}
+function fillAssigned(a){let t=tasks[a.id];$("assignedCategory").textContent="Zadanie "+(a.id+1)+" z 70";$("assignedTitle").textContent=t[0];$("assignedDescription").textContent=t[1];$("doneTitle").textContent=t[0];$("doneDesc").textContent=t[1]}
+function doReviewFinish(){let y=day-1;state.reviews[y]={success,feeling};if(success==="yes")state.points+=5;state.reviewed.push(y);save();show("choosePanel");renderTasks()}
+$("startBtn").onclick=()=>refreshDay();
+$("randomBtn").onclick=()=>{let available=tasks.map((_,i)=>i).filter(i=>!state.used.includes(i));if(!available.length){alert("Wykorzystałeś już wszystkie zadania!");return}pending="random";assign(available[Math.floor(Math.random()*available.length)],false)};
+$("successChoices").addEventListener("click",e=>{let b=e.target.closest("button[data-value]");if(!b)return;success=b.dataset.value;document.querySelectorAll("#successChoices .choice").forEach(x=>x.classList.toggle("selected",x===b));$("feelingQuestion").classList.remove("hidden");$("feelingChoices").classList.remove("hidden")});
+$("feelingChoices").addEventListener("click",e=>{let b=e.target.closest("button[data-value]");if(!b)return;feeling=b.dataset.value;document.querySelectorAll("#feelingChoices .choice").forEach(x=>x.classList.toggle("selected",x===b));let y=day-1,id=state.assigned[y].id;$("summaryText").textContent=tasks[id][2];let roast=$("roastText");if(success==="no"){roast.textContent=roasts[(y-2)%roasts.length];roast.classList.remove("hidden")}else roast.classList.add("hidden");$("reviewSummary").classList.remove("hidden")});
+$("finishReview").onclick=doReviewFinish;
+$("replaceBtn").onclick=()=>{if(state.points<35){alert("Potrzebujesz 35 punktów, aby zmienić zadanie.");return}let available=tasks.map((_,i)=>i).filter(i=>!state.used.includes(i));if(!available.length){alert("Nie ma już niewykorzystanych zadań.");return}replacing=true;show("choosePanel");renderTasks();$("choosePanel").scrollIntoView({behavior:"smooth"});$("randomBtn").textContent="🎲 Wylosuj nowe · 35 pkt";};
+$("doneReplace").onclick=$("replaceBtn").onclick;
+renderStats();renderCalendar();day=today();renderCalendar();refreshDay();
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./service-worker.js").catch(()=>{});
+</script>
+</body></html>
